@@ -1,0 +1,110 @@
+/* VOICE   trabalho clínico: calmo, preciso, legível o dia inteiro por quem está de pé na recepção
+   IDEA    a fita kinesio e o goniômetro: modalidades são fitas (azul = fisio, rosa = pilates), medidas são arcos
+   PICTURE régua do dia por sala no painel; arco goniométrico e curva de dor no prontuário
+   COLOUR  branco, tinta índigo #1c1a33, fita azul #0b7fc1, fita rosa #d6336c, estados verde/âmbar/vermelho reservados
+   TYPE    Atkinson Hyperlegible Next em todos os papéis, contraste por peso e tamanho
+   LAYOUT  trilho índigo fixo à esquerda + área branca; abaixo de 900px barra superior e gaveta; portal em moldura de celular */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #13122a);
+  --bg-2: light-dark(#f6f5fb, #191834);
+  --bg-3: light-dark(#ecebf5, #24223f);
+  --ink: light-dark(#1c1a33, #eeecfa);
+  --ink-2: light-dark(#575470, #b1aecb);
+  --ink-3: light-dark(#7f7c99, #8a87a8);
+  --line: light-dark(#e4e2ef, #2c2a4c);
+  --line-2: light-dark(#cdcadf, #423f68);
+
+  --rail: light-dark(#1c1a33, #0c0b1d);
+  --rail-2: light-dark(#29264a, #1a1834);
+  --rail-ink: #eeecfa;
+  --rail-ink-2: #a9a6c8;
+
+  --fisio: light-dark(#0b7fc1, #3aa3e0);
+  --fisio-ink: light-dark(#065a8a, #8fcdf2);
+  --fisio-wash: light-dark(#e3f1fa, #142f48);
+  --fisio-line: light-dark(#a9d3ee, #22527a);
+  --pilates: light-dark(#d6336c, #ec5b8d);
+  --pilates-ink: light-dark(#9e1546, #f7a0bf);
+  --pilates-wash: light-dark(#fce8ef, #3a1932);
+  --pilates-line: light-dark(#f2b2c8, #6e2c52);
+
+  --ok: light-dark(#0f7a37, #5fd08a);
+  --ok-wash: light-dark(#e2f4e8, #15331f);
+  --warn: light-dark(#8f5500, #f3b955);
+  --warn-wash: light-dark(#fdf0d9, #3a2a0e);
+  --crit: light-dark(#bb2424, #ff7a7a);
+  --crit-wash: light-dark(#fde6e6, #421a20);
+
+  --primary: light-dark(#1c1a33, #eeecfa);
+  --on-primary: light-dark(#ffffff, #13122a);
+  --focus: light-dark(#0b7fc1, #8fcdf2);
+  --scrim: rgb(16 14 38 / .46);
+
+  --spring-vermelha: #d7263d;
+  --spring-verde: #2e9e5b;
+  --spring-azul: #2b59c3;
+  --spring-amarela: #e0a800;
+
+  --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xs: 13px;
+  --fs-s: 14px;
+  --fs-m: 15px;
+  --fs-l: 18px;
+  --fs-xl: 24px;
+  --fs-xxl: clamp(28px, 2.6vw, 36px);
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 16px;
+  --shadow-pop: 0 18px 50px -12px rgb(20 16 60 / .35), 0 2px 6px rgb(20 16 60 / .12);
+  --rail-w: 252px;
+  --top-h: 64px;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+/* Escolha feita no próprio sistema (botão na barra superior) vale mais que a do visualizador. */
+:root[data-tema=claro] { color-scheme: light; }
+:root[data-tema=escuro] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--fs-m)/1.5 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-xxl); line-height: 1.08; letter-spacing: -.02em; font-weight: 750; text-wrap: balance; }
+h2 { font-size: var(--fs-l); line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: var(--fs-m); line-height: 1.3; font-weight: 700; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); }
+.small { font-size: var(--fs-s); }
+.xs { font-size: var(--fs-xs); }
+.strong { font-weight: 700; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.stack-s > * + * { margin-top: 8px; }
+.stack-m > * + * { margin-top: 16px; }
+.stack-l > * + * { margin-top: 28px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.row.top { align-items: flex-start; }
+.grow { flex: 1 1 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

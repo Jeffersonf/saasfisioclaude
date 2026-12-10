@@ -1,0 +1,10 @@
+{
+  "name": "arco-clinica-prototipo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Protótipo navegável do sistema de gestão da Arco Fisioterapia e Pilates (HTML, CSS e JavaScript puro).",
+  "scripts": {
+    "start": "python3 -m http.server 5173"
+  }
+}
